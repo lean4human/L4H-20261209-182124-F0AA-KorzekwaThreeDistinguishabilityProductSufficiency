@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182124-F0AA-KorzekwaThreeDistinguishabilityProductSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an orthonormal basis of $\\mathbb{C}^4$. Let $\\mathcal{A}_4^3$ be the set of probability vectors that are the common diagonal of three perfectly distinguishable quantum states in that basis. For $j=1,\\ldots,4$, let $f^j$ be the face centre with zero in coordinate $j$ and $1/3$ in every other coordinate.\n\nFor arbitrary real $a,b\\in[0,1]$, define the probability vector from Eq. (30) by\n\n$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$\n\nDoes $p(a,b)\\in\\mathcal{A}_4^3$ hold for every such pair $(a,b)$?",
+          "title": "Sufficiency of Korzekwa et al.’s product form for three-state distinguishability in dimension four",
+          "value": "An affirmative answer would certify a two-parameter family of four-outcome distributions that each admit three perfectly distinguishable encodings with the same classical statistics."
+        },
+        "zh": {
+          "statement": "固定 $\\mathbb{C}^4$ 的一组标准正交基。令 $\\mathcal{A}_4^3$ 为所有可作为三个能完美区分的量子态在该基下的共同对角线的概率向量。对 $j=1,\\ldots,4$，令 $f^j$ 为第 $j$ 个坐标为零、其余坐标均为 $1/3$ 的面心。\n\n对任意实数 $a,b\\in[0,1]$，按式 (30) 定义概率向量\n\n$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$\n\n是否对每一对这样的 $(a,b)$ 都有 $p(a,b)\\in\\mathcal{A}_4^3$？",
+          "title": "Korzekwa 等人的乘积形式对四维三态可区分性的充分性",
+          "value": "若答案为是，就能得到一族由两个参数给出的四结果概率分布。这族分布中的每个分布都能用三个经典统计相同且可完美区分的量子态来编码。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kamil Korzekwa",
+          "Stanisław Czachórski",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), Fig. 2(c), p. 7, and Appendix C, opening paragraph, p. 18, and C.3, pp. 20–21. Sufficiency direction of the conjectured equality.",
+        "path": "README.md",
+        "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed the exact-region conjecture and supplied numerical evidence in Appendix C.3. Section III.C and Appendix C.1 prove membership on the edges and on the segments from the centre to the edges. This covers the boundary of the parameter square and its two midlines.",
+        "revision": "f821580aa8e4abb65628529c9ab517ea7acae731",
+        "sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6"
+      },
+      "state": "preparing",
+      "target_digest": "e47fd9956df35b791047b8dbd9e682a0bece45e966faba9eeb7972eb9f646a02"
+    }
+  }
 }
