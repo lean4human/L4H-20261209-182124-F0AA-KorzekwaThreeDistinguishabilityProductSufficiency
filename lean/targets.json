@@ -24,6 +24,30 @@
           "value": "若答案为是，就能得到一族由两个参数给出的四结果概率分布。这族分布中的每个分布都能用三个经典统计相同且可完美区分的量子态来编码。"
         }
       },
+      "review": {
+        "boundary_cases": "All four endpoint inequalities are weak. The corners yield the centres, the square boundary yields four tetrahedral edges, and the midlines join opposite-edge midpoints through the uniform vector.",
+        "correspondence": {
+          "conclusion": "For each permissible pair of parameters the full vector of Eq. (30) belongs to the region for three perfectly distinguishable states.",
+          "correspondence": "Fin 4 and Fin 3 are the coordinate and state index sets. Hermitian positivity makes the diagonals real, and matrix multiplication expresses support orthogonality. Simultaneous basis permutation identifies the frozen face order with the paper’s notation.",
+          "definitions": "Definition 1, Eq. (1), § II.A and the paragraph after Eq. (12) identify the region, classical version and state distinguishability. Section III.B supplies the face centres.",
+          "hypotheses": "Fix an orthonormal coordinate basis of dimension four. Both real parameters independently range over the closed unit interval. The witness conditions are probability normalization, positive semidefinite trace-one states, orthogonal supports and a shared diagonal.",
+          "reviewer": "site-review-pCQziZkYI1KV0SQQQYXK7yXsMv2e8eJtETpgj42h-YA",
+          "scope": "The exact-region conjecture has two inclusions. This target freezes the passage from a parameter pair to membership. Each side of the conjectured equality has its own mathematical obligation.",
+          "source_statement": "Section III.B of arXiv:1812.09083v3 gives Eq. (30) on p. 6. Figure 2(c), p. 7, and the opening of Appendix C, p. 18, present its image as the conjectured exact region, which includes the sufficient inclusion frozen here."
+        },
+        "dependencies": "The Lean target uses Mathlib finite sums, matrices, trace and positive semidefiniteness. The mathematical correspondence uses the paper’s support criterion and permutation invariance of the region.",
+        "domains": "The parameters are real. Probability vectors are real functions on Fin 4. Witnesses are Fin 3 families of complex matrices with row and column indices in Fin 4.",
+        "evidence": {
+          "audit_sha256": "fb268b1fca535e7646bcee479ac5de8e25765655b0fdcbba2ccbcb53182ead4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41c4feaa72bbf320b197b64d02d3cbeecaae47aaa91988cf6c18c031139fd6c3"
+        },
+        "nonvacuity": "The square contains the central pair. Appendix C.1 proves membership for the edge-to-centre segments, covering the corners, square boundary and both midlines.",
+        "preparer": "site-publication-f821580aa8e4abb65628529c9ab517ea7acae731",
+        "reviewer": "site-review-pCQziZkYI1KV0SQQQYXK7yXsMv2e8eJtETpgj42h-YA",
+        "source_sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6",
+        "target_digest": "e47fd9956df35b791047b8dbd9e682a0bece45e966faba9eeb7972eb9f646a02"
+      },
       "source": {
         "authors": [
           "Kamil Korzekwa",
@@ -37,7 +61,7 @@
         "revision": "f821580aa8e4abb65628529c9ab517ea7acae731",
         "sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e47fd9956df35b791047b8dbd9e682a0bece45e966faba9eeb7972eb9f646a02"
     }
   }
