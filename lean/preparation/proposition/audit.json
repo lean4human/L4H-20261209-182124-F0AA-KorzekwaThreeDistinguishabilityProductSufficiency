@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coordinates equal to zero are admitted, so distributions on the indicated faces and edges remain in the domain.",
+      "clause": "region-and-witnesses",
+      "conclusion": "Satisfying the simplex and all the triple conditions means that the vector is in the four-dimensional three-distinguishability region.",
+      "definitions": "Definition 1 gives the region by existence of perfectly distinguishable states with the same classical version. Lean represents that version in a fixed orthonormal coordinate basis.",
+      "dependencies": "Section II.A identifies classical version with the matrix diagonal. The support criterion after Eq. (12) supplies the operational meaning of the triple.",
+      "hypotheses": "The distribution is real with four coordinates, and the witnesses are three complex four-by-four matrices. The region imposes the density, support and diagonal conditions on that triple.",
+      "nonvacuity": "At the uniform distribution, three columns of the four-dimensional Fourier unitary give a triple of pure states with the required diagonal.",
+      "quantifiers": "For each proposed distribution the predicate asks for one triple of states. In the target, the witnesses may depend on both real parameters.",
+      "scope_and_credit": "The region is the specialization of Korzekwa, Czachórski, Puchała and Życzkowski’s Definition 1 to three states and dimension four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every centre is reached at one of the four corners of the closed parameter square, with one coefficient equal to one.",
+      "clause": "face-centres",
+      "conclusion": "The displayed conditional assigns exactly the zero and the three one-third entries prescribed in the frozen manuscript.",
+      "definitions": "Each centre has a single zero at its label and one third at each remaining coordinate. These are the four permutations of the paper’s flat three-entry distribution.",
+      "dependencies": "A simultaneous basis permutation conjugates the three matrices by a permutation unitary and preserves trace, positivity and orthogonal supports.",
+      "hypotheses": "The family uses a single fixed ordering of four distinct centres. The paper gives its first centre with the zero in the fourth position.",
+      "nonvacuity": "For each label, the conditional defines a probability vector because its three nonzero entries sum to one.",
+      "quantifiers": "The label and coordinate each traverse the four positions. Lean indices zero through three correspond to manuscript positions one through four.",
+      "scope_and_credit": "Section III.B and Appendix C.1 specify the paper’s centres. The fixed manuscript ordering gives an equivalent inclusion by basis permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An endpoint in either argument retains at most two centres on a tetrahedral edge. If an argument equals one half, the vector runs along the segment joining midpoints of opposite edges.",
+      "clause": "product-vector",
+      "conclusion": "For each admissible pair the four sums by coordinate assemble the manuscript vector whose region membership is requested.",
+      "definitions": "The four Lean summands multiply the centres indexed zero, one, two and three by the four corresponding coefficients in Eq. (30).",
+      "dependencies": "The vector depends on Eq. (30) and the fixed face-centre functions. All products and sums are over the real numbers.",
+      "hypotheses": "The function accepts real arguments. The claim’s four scalar inequalities impose the closed square on which the formula is used.",
+      "nonvacuity": "The weights are all nonnegative on the square and sum to one by expansion. This gives a probability vector for every admissible pair.",
+      "quantifiers": "The vector function takes two real arguments and defines each of the four coordinates by the same coefficient pattern.",
+      "scope_and_credit": "The four coefficients come from Korzekwa et al., § III.B, Eq. (30). The picture and Appendix C provide the conjectural exact-region context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Appendix C.1 realizes the corners, edges and both midlines via its edge-to-centre segments. The frozen goal also covers all other square points.",
+      "clause": "universal-sufficiency",
+      "conclusion": "The proposition asks whether every generated vector lies in the three-distinguishability region. This is the sufficient inclusion in the conjectured equality.",
+      "definitions": "The image of the closed square under the Eq. (30) map is the family tested for inclusion in the region of Definition 1.",
+      "dependencies": "Figure 2(c) and the opening of Appendix C connect the image of Eq. (30) with the conjectural exact region. Appendix C.3 presents numerical evidence.",
+      "hypotheses": "The two inclusive bounds on each parameter give precisely the manuscript’s closed intervals, with all four bounds as premises.",
+      "nonvacuity": "The central pair with both parameters one half gives the uniform member. Corner pairs give four further values with explicitly supported membership.",
+      "quantifiers": "The two real parameters are independently universally quantified. The existential state triple lies inside the conclusion of each specialization.",
+      "scope_and_credit": "Credit for the exact-region conjecture and numerical evidence is due to the four paper authors. The fixed TrureTuring result addresses the necessary inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality permits zeros, and the coordinate sum still includes those positions with zero weight.",
+      "clause": "probability-vector",
+      "conclusion": "Every region member satisfies the probability-vector conjunct and also admits the triple specified by the remaining conjunct.",
+      "definitions": "The real function on Fin 4 represents the four coordinates of the probability simplex used by Definition 1.",
+      "dependencies": "Definition 1 places the region in the probability simplex. Mathlib’s finite sum includes each Fin 4 index once.",
+      "hypotheses": "The region predicate requires weak nonnegativity and equality of the coordinate sum to one, as in the manuscript.",
+      "nonvacuity": "The product weights sum to one and are nonnegative throughout the closed square, and each centre is itself normalized.",
+      "quantifiers": "Every one of the four coordinates is covered by the nonnegativity quantifier and by the single finite sum.",
+      "scope_and_credit": "This conjunct formalizes the source’s simplex condition on the classical version of a quantum state, with real-valued coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one states and singular mixed states are admitted. A zero matrix is excluded by the trace-one condition.",
+      "clause": "density-matrices",
+      "conclusion": "The two conjuncts certify that each member of the family is a normalized quantum state for Definition 1.",
+      "definitions": "A complex density operator in the chosen basis is a positive semidefinite complex square matrix of trace one.",
+      "dependencies": "The positive semidefinite matrix and trace predicates express the density-operator convention used in § II.A.",
+      "hypotheses": "Each matrix is four by four. Positivity is semidefinite and the source and Lean both allow density matrices of any possible rank.",
+      "nonvacuity": "Normalized rank-one projectors supply concrete candidate density matrices, including those arising from the Fourier examples.",
+      "quantifiers": "The existential family has three indices and the positive semidefinite and trace-one conditions hold for every member.",
+      "scope_and_credit": "The density-operator formulation follows the original state definition and leaves the scope of the separate pure-state numerical test in Appendix C.3 intact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted equal-index case permits a nonzero projector to multiply itself to itself, compatible with its trace being one.",
+      "clause": "support-orthogonality",
+      "conclusion": "The matrix-product equality gives the pairwise orthogonal supports required by the source’s perfect distinguishability criterion.",
+      "definitions": "The support of a positive semidefinite matrix is its range in finite dimension. Orthogonal ranges are equivalent to a zero product for Hermitian matrices.",
+      "dependencies": "For Hermitian A and B, the inner product of Au and Bv equals the inner product of u and ABv. Section II.B after Eq. (12) links this to discrimination.",
+      "hypotheses": "Each witness is positive semidefinite and thus Hermitian. The antecedent restricts the zero-product condition to distinct indices.",
+      "nonvacuity": "Projectors onto three mutually orthogonal Fourier columns satisfy the product condition for all distinct pairs.",
+      "quantifiers": "Every ordered pair of distinct indices among the same three witnesses satisfies the zero-product equality.",
+      "scope_and_credit": "This is the criterion stated in the paper for M perfectly distinguishable states and is applied here at M equal to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prescribed zero coordinate must be zero on each diagonal. Uniform probabilities require all four entries to be one fourth in every state.",
+      "clause": "common-diagonal",
+      "conclusion": "The real-part equality makes each entire diagonal equal to the prescribed p when its entries are viewed in the complex field.",
+      "definitions": "Matrix.diag picks the entry in row and column k. The real-part projection records that scalar as a real probability.",
+      "dependencies": "Equation (1) and § II.A define the classical version as the diagonal in the distinguished basis. The density conjunct justifies taking real parts.",
+      "hypotheses": "Positive semidefiniteness gives Hermitian symmetry. A Hermitian diagonal entry equals its complex conjugate and is therefore real.",
+      "nonvacuity": "The four-dimensional Fourier projectors have diagonal one fourth in every position, satisfying the universal index requirements at the centre.",
+      "quantifiers": "Every state index in Fin 3 and every coordinate index in Fin 4 is quantified within the same family of witnesses.",
+      "scope_and_credit": "The authors’ condition of a common classical version is implemented exactly in the frozen coordinate representation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41c4feaa72bbf320b197b64d02d3cbeecaae47aaa91988cf6c18c031139fd6c3",
+  "repository": "lean4human/L4H-20261209-182124-F0AA-KorzekwaThreeDistinguishabilityProductSufficiency",
+  "reviewer_operation": "site-review-pCQziZkYI1KV0SQQQYXK7yXsMv2e8eJtETpgj42h-YA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and definitions are fully represented by the fixed coordinate basis, simplex, three density witnesses, support orthogonality, shared diagonal, four enumerated centre functions, the four weights of Eq. (30), and the universal closed-square membership. Section III.B states the necessary direction in words. Figure 2(c) and the Appendix C introduction describe the exact-region conjecture, and thereby supply the sufficient direction isolated in this record. Appendix C.1 gives the known partial inclusion and C.3 gives numerical evidence. The TrureTuring refutation at its recorded revision settles the separate necessity obligation.",
+  "source_digest": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6",
+  "target_id": "proposition"
+}

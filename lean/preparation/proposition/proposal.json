@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an orthonormal basis of $\\mathbb{C}^4$. Let $\\mathcal{A}_4^3$ be the set of probability vectors that are the common diagonal of three perfectly distinguishable quantum states in that basis.",
+      "id": "region-and-witnesses",
+      "lean_fragment": "def korzekwaThreeDistinguishabilityInRegion (p : Fin 4 → ℝ) : Prop :=\n  ((∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1) ∧\n    ∃ ρ : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=1,\\ldots,4$, let $f^j$ be the face centre with zero in coordinate $j$ and $1/3$ in every other coordinate.",
+      "id": "face-centres",
+      "lean_fragment": "noncomputable def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=\n  if k = j then 0 else 1 / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$",
+      "id": "product-vector",
+      "lean_fragment": "noncomputable def korzekwaThreeDistinguishabilityProductVector (a b : ℝ) (k : Fin 4) : ℝ :=\n  (a * b) * korzekwaThreeDistinguishabilityFaceCentre 0 k +\n    (a * (1 - b)) * korzekwaThreeDistinguishabilityFaceCentre 1 k +\n    ((1 - a) * b) * korzekwaThreeDistinguishabilityFaceCentre 2 k +\n    ((1 - a) * (1 - b)) * korzekwaThreeDistinguishabilityFaceCentre 3 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary real $a,b\\in[0,1]$, define the probability vector from Eq. (30) by\n\n$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$\n\nDoes $p(a,b)\\in\\mathcal{A}_4^3$ hold for every such pair $(a,b)$?",
+      "id": "universal-sufficiency",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 →\n    korzekwaThreeDistinguishabilityInRegion (korzekwaThreeDistinguishabilityProductVector a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A probability vector has real coordinates $p_k\\ge 0$ with $\\sum_{k=1}^4p_k=1$.",
+      "id": "probability-vector",
+      "lean_fragment": "def korzekwaThreeDistinguishabilityInRegion (p : Fin 4 → ℝ) : Prop :=\n  ((∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each state $\\rho_i$ is a positive semidefinite complex $4\\times 4$ matrix with $\\operatorname{tr}(\\rho_i)=1$. The states may be pure or mixed.",
+      "id": "density-matrices",
+      "lean_fragment": "∃ ρ : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n      (∀ i, (ρ i).PosSemidef ∧ Matrix.trace (ρ i) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their supports must be pairwise orthogonal, equivalently $\\rho_i\\rho_j=0$ whenever $i\\ne j$.",
+      "id": "support-orthogonality",
+      "lean_fragment": "(∀ i j, i ≠ j → ρ i * ρ j = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $i$ and $k$, the common diagonal condition is $(\\rho_i)_{kk}=p_k$.",
+      "id": "common-diagonal",
+      "lean_fragment": "∀ i k, (Matrix.diag (ρ i) k).re = p k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f821580aa8e4abb65628529c9ab517ea7acae731",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the universal sufficient inclusion of the two-parameter family in Eq. (30) into the four-dimensional three-distinguishability region, with both parameter endpoints included.",
+      "credit": "Kamil Korzekwa, Stanisław Czachórski, Zbigniew Puchała and Karol Życzkowski proposed the exact-region conjecture in arXiv:1812.09083v3. They proved the edge-to-centre inclusion in Appendix C.1 and supplied numerical evidence in Appendix C.3.",
+      "motivation": "How much information can be stored in coherence while leaving the distribution in the distinguished basis fixed? This case asks when a four-outcome distribution admits three perfectly distinguishable encodings.",
+      "statement": "Fix an orthonormal basis of $\\mathbb{C}^4$. Let $\\mathcal{A}_4^3$ be the set of probability vectors that are the common diagonal of three perfectly distinguishable quantum states in that basis. For $j=1,\\ldots,4$, let $f^j$ be the face centre with zero in coordinate $j$ and $1/3$ in every other coordinate.\n\nFor arbitrary real $a,b\\in[0,1]$, define the probability vector from Eq. (30) by\n\n$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$\n\nDoes $p(a,b)\\in\\mathcal{A}_4^3$ hold for every such pair $(a,b)$?",
+      "title": "Sufficiency of Korzekwa et al.’s product form for three-state distinguishability in dimension four"
+    },
+    "zh": {
+      "contribution": "目标固定式 (30) 的充分性方向，要求闭单位方形内每一对实参数生成的向量都属于四维三态可区分区域。",
+      "credit": "Kamil Korzekwa、Stanisław Czachórski、Zbigniew Puchała 和 Karol Życzkowski 在 arXiv:1812.09083v3 中提出区域精确形状猜想，并在附录 C.1 证明棱到中心的线段包含关系，在附录 C.3 给出数值证据。",
+      "motivation": "在指定正交归一基下保持经典概率分布不变时，量子相干性可以承载多少信息？本题问一族四结果分布能否各由三个可完美区分的量子态实现。",
+      "statement": "固定 $\\mathbb{C}^4$ 的一组标准正交基。令 $\\mathcal{A}_4^3$ 为所有可作为三个能完美区分的量子态在该基下的共同对角线的概率向量。对 $j=1,\\ldots,4$，令 $f^j$ 为第 $j$ 个坐标为零、其余坐标均为 $1/3$ 的面心。\n\n对任意实数 $a,b\\in[0,1]$，按式 (30) 定义概率向量\n\n$$p(a,b)=ab f^1+a(1-b) f^2+(1-a)b f^3+(1-a)(1-b) f^4.$$\n\n是否对每一对这样的 $(a,b)$ 都有 $p(a,b)\\in\\mathcal{A}_4^3$？",
+      "title": "Korzekwa 等人的乘积形式对四维三态可区分性的充分性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182124-F0AA-KorzekwaThreeDistinguishabilityProductSufficiency",
+  "review_scope": {
+    "boundary_cases": "All four endpoint inequalities are weak. The corners yield the centres, the square boundary yields four tetrahedral edges, and the midlines join opposite-edge midpoints through the uniform vector.",
+    "correspondence": {
+      "conclusion": "For each permissible pair of parameters the full vector of Eq. (30) belongs to the region for three perfectly distinguishable states.",
+      "correspondence": "Fin 4 and Fin 3 are the coordinate and state index sets. Hermitian positivity makes the diagonals real, and matrix multiplication expresses support orthogonality. Simultaneous basis permutation identifies the frozen face order with the paper’s notation.",
+      "definitions": "Definition 1, Eq. (1), § II.A and the paragraph after Eq. (12) identify the region, classical version and state distinguishability. Section III.B supplies the face centres.",
+      "hypotheses": "Fix an orthonormal coordinate basis of dimension four. Both real parameters independently range over the closed unit interval. The witness conditions are probability normalization, positive semidefinite trace-one states, orthogonal supports and a shared diagonal.",
+      "reviewer": "site-review-pCQziZkYI1KV0SQQQYXK7yXsMv2e8eJtETpgj42h-YA",
+      "scope": "The exact-region conjecture has two inclusions. This target freezes the passage from a parameter pair to membership. Each side of the conjectured equality has its own mathematical obligation.",
+      "source_statement": "Section III.B of arXiv:1812.09083v3 gives Eq. (30) on p. 6. Figure 2(c), p. 7, and the opening of Appendix C, p. 18, present its image as the conjectured exact region, which includes the sufficient inclusion frozen here."
+    },
+    "dependencies": "The Lean target uses Mathlib finite sums, matrices, trace and positive semidefiniteness. The mathematical correspondence uses the paper’s support criterion and permutation invariance of the region.",
+    "domains": "The parameters are real. Probability vectors are real functions on Fin 4. Witnesses are Fin 3 families of complex matrices with row and column indices in Fin 4.",
+    "nonvacuity": "The square contains the central pair. Appendix C.1 proves membership for the edge-to-centre segments, covering the corners, square boundary and both midlines.",
+    "preparer": "site-publication-f821580aa8e4abb65628529c9ab517ea7acae731",
+    "reviewer": "site-review-pCQziZkYI1KV0SQQQYXK7yXsMv2e8eJtETpgj42h-YA",
+    "source_sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6",
+    "target_digest": "e47fd9956df35b791047b8dbd9e682a0bece45e966faba9eeb7972eb9f646a02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kamil Korzekwa",
+      "Stanisław Czachórski",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "arXiv:1812.09083v3, § III.B, p. 6, Eq. (30), Fig. 2(c), p. 7, and Appendix C, opening paragraph, p. 18, and C.3, pp. 20–21. Sufficiency direction of the conjectured equality.",
+    "path": "README.md",
+    "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski proposed the exact-region conjecture and supplied numerical evidence in Appendix C.3. Section III.C and Appendix C.1 prove membership on the edges and on the segments from the centre to the edges. This covers the boundary of the parameter square and its two midlines.",
+    "revision": "f821580aa8e4abb65628529c9ab517ea7acae731",
+    "sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6"
+  },
+  "source_digest": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6",
+  "sources": {
+    "README.md": {
+      "sha256": "0b895255277ea74dbeb403e742c6cf4634863b7ead9cf99e7fec426aef302fe6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef korzekwaThreeDistinguishabilityInRegion (p : Fin 4 → ℝ) : Prop :=\n  ((∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1) ∧\n    ∃ ρ : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n      (∀ i, (ρ i).PosSemidef ∧ Matrix.trace (ρ i) = 1) ∧\n      (∀ i j, i ≠ j → ρ i * ρ j = 0) ∧\n      ∀ i k, (Matrix.diag (ρ i) k).re = p k\n\nnoncomputable def korzekwaThreeDistinguishabilityFaceCentre (j k : Fin 4) : ℝ :=\n  if k = j then 0 else 1 / 3\n\nnoncomputable def korzekwaThreeDistinguishabilityProductVector (a b : ℝ) (k : Fin 4) : ℝ :=\n  (a * b) * korzekwaThreeDistinguishabilityFaceCentre 0 k +\n    (a * (1 - b)) * korzekwaThreeDistinguishabilityFaceCentre 1 k +\n    ((1 - a) * b) * korzekwaThreeDistinguishabilityFaceCentre 2 k +\n    ((1 - a) * (1 - b)) * korzekwaThreeDistinguishabilityFaceCentre 3 k\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 →\n    korzekwaThreeDistinguishabilityInRegion (korzekwaThreeDistinguishabilityProductVector a b)\n",
+    "state": "preparing",
+    "target_digest": "e47fd9956df35b791047b8dbd9e682a0bece45e966faba9eeb7972eb9f646a02"
+  },
+  "target_id": "proposition"
+}
